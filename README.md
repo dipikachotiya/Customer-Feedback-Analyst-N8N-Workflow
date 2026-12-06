@@ -2,7 +2,6 @@
 
 An n8n workflow that takes customer feedback, analyzes it with an LLM, and emails a summary.
 
-![Workflow](workflow.png)
 
 ## What it does
 - Takes in customer feedback (add your source: form, sheet, webhook)
