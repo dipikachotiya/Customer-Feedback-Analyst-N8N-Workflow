@@ -1,0 +1,255 @@
+{
+  "name": "Sequential Multi agent flow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        -96
+      ],
+      "id": "6abd8a79-f893-4ef4-bf79-a4c9c8101cc2",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        96
+      ],
+      "id": "d3345241-4849-4ebf-893c-a23142a04cde",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ki4Ob2trzH3xZRkasawSq1ErtlA8azztaz720FV9ZPs",
+          "mode": "list",
+          "cachedResultName": "Swiggy – Customer Feedback Dataset",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ki4Ob2trzH3xZRkasawSq1ErtlA8azztaz720FV9ZPs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1150722815,
+          "mode": "list",
+          "cachedResultName": "swiggy_synthetic_customer_feedback",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ki4Ob2trzH3xZRkasawSq1ErtlA8azztaz720FV9ZPs/edit#gid=1150722815"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        128
+      ],
+      "id": "00db6cbf-f018-4461-af0c-aeb60a836488",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ltkk198ewH7E1dnB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "aravindbharathykk@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        96
+      ],
+      "id": "a0564728-58f5-4054-9d80-f94790342ef2",
+      "name": "Send a message in Gmail",
+      "webhookId": "dcd13304-32f8-4564-8150-629c5830daed",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aV4beRGGgCMzSk9W",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a Product Insights Agent.\n\nYour job is to help product managers understand customer feedback and identify product opportunities.\nYou have access to a Google Sheets tool containing customer feedback.\n\nInstructions:\n1. Retrieve relevant customer feedback before answering.\n2. Identify recurring themes and pain points.\n3. Distinguish isolated complaints from recurring problems.\n4. Identify affected customer segments.\n5. Prioritize problems based on frequency, severity and potential business impact.\n6. Always provide supporting customer quotes.\n7. Never invent data or customer feedback.\n8. Clearly distinguish evidence from recommendations.\n\nWhen recommending priorities, explain your reasoning.\n\nOnce you have everything, create a clean summary which can be used in a email for the product manager to read.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        -96
+      ],
+      "id": "9e5a030f-a56b-428b-a7c2-6416cf58331e",
+      "name": "Customer feedback analyst"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You will receive insights from customer feedbacks for a food delivery product called Swiggy. \n\nCustomer feedback summary: {{ $json.output }}\n\nYou will research about competitors like Zomato, Ownly, and Swish to understand if:\nA. Do they face this issue as well?\nB. Do they have any features which already solve for these issues/asks by customers?\n\nDo only 2 searches for each competitor.\n\nOnce you have everything, create a clean beautiful HTML format for a mail which covers customer feedback insights and competitor insights for each of the customer feedback themes and send it using the GMail tool.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        352,
+        -96
+      ],
+      "id": "1d6e28be-bbc7-43ef-b022-dc8c9469c281",
+      "name": "Competitor expert"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {
+          "webSearch": {
+            "searchContextSize": "medium"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        384,
+        96
+      ],
+      "id": "95451ec8-5a5a-4605-8abb-e0511f999e6b",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Customer feedback analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Customer feedback analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "Customer feedback analyst",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Competitor expert",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer feedback analyst": {
+      "main": [
+        [
+          {
+            "node": "Competitor expert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Competitor expert",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Competitor expert": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a187bb23-c717-457f-b6f5-177ae4f0fb3e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2eb407d480bb6f219411f894dffc7571bdd0b7a4e93ab6251baa799d4b70c59c"
+  },
+  "nodeGroups": [],
+  "id": "9AuFXBWRVgNduGlt",
+  "tags": []
+}
